@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Word Relay — Chain the Letters</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,serif;background:linear-gradient(160deg,#10243e,#1d4e5f 55%,#e9b44c);color:#fff8ea;min-height:100vh}
+.wrap{max-width:1180px;margin:0 auto;padding:26px}
+h1{font-size:64px;margin:0;letter-spacing:2px;text-shadow:3px 3px #0006}.sub{font-size:22px;opacity:.92}
+.panel{background:#fff8ea;color:#17324f;border-radius:22px;padding:22px;box-shadow:0 14px 40px #0007;margin-top:18px}
+.grid{display:grid;grid-template-columns:1.35fr .85fr;gap:18px}
+.big{font-size:30px}.chain{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.chip{background:#17324f;color:#fff;border-radius:999px;padding:10px 16px;font-size:22px;font-weight:bold}
+.chip b{color:#ffd166}.chip.new{background:#2a9d8f;transform:scale(1.06)}
+input{font-size:34px;padding:14px 18px;border:4px solid #17324f;border-radius:16px;width:62%;text-transform:uppercase}
+button{font-size:24px;padding:14px 24px;border:0;border-radius:16px;background:#e76f51;color:white;font-weight:bold;cursor:pointer}
+button.alt{background:#2a9d8f}.stat{font-size:26px;margin:8px 0}.bar{height:20px;background:#ddd;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#2a9d8f,#ffd166,#e76f51)}
+#msg{font-size:26px;min-height:36px;font-weight:bold}.good{color:#177245}.bad{color:#c0392b}
+.hint{display:inline-block;background:#ffe8b3;border:2px dashed #b7791f;border-radius:999px;padding:6px 12px;margin:4px;cursor:pointer;font-size:20px}
+li{font-size:21px;margin:7px 0}.gate{font-size:28px;background:#17324f;color:#ffd166;border-radius:14px;padding:12px;text-align:center}
+.hidden{display:none}#finish{position:fixed;inset:auto 12% 8% 12%;z-index:5;border:6px solid #e9b44c;text-align:center}
+</style></head><body><div class="wrap">
+<h1>🔗 WORD RELAY</h1><div class="sub">Chain the letters. Beat the clock. Clear the category gates!</div>
+<div class="grid">
+<section class="panel" id="playPanel">
+<div class="gate" id="gate">GATE 1 · ANY WORD</div>
+<p class="big">Next word must start with <b id="need">A</b></p>
+<div class="chain" id="chain"></div>
+<div><input id="word" placeholder="TYPE A WORD" autocomplete="off"> <button id="go">Relay ▶</button></div>
+<p id="msg">Press Start, then type a word beginning with the glowing letter.</p>
+<p>Need inspiration? Click a hint chip:</p><div id="hints"></div>
+</section>
+<aside class="panel">
+<div class="stat">⏱ Time <b id="time">90</b>s</div><div class="bar"><i id="tbar" style="width:100%"></i></div>
+<div class="stat">⭐ Score <b id="score">0</b></div>
+<div class="stat">🔥 Combo <b id="combo">×1</b></div>
+<div class="stat">🔗 Chain <b id="len">0</b> words</div>
+<button class="alt" id="start">▶ Start 90-second relay</button>
+<h2>How to play</h2><ul>
+<li><b>Twist:</b> every word must start with the <b>last letter</b> of the previous word.</li>
+<li>Every 5 words a <b>category gate</b> opens: Animals, Food, Nature, Places…</li>
+<li>Longer words + combo = more points. Bonus letters <b>J Q X Z</b> score double.</li>
+<li>No repeats. Type with keyboard, Enter to relay, or click hints.</li>
+<li>Chain 15 words before time runs out to win the Relay Crown 👑</li></ul>
+</aside></div>
+<section class="panel hidden" id="finish"></section>
+</div><script type="module" src="src/main.js"></script></body></html>
